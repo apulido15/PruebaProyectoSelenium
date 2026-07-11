@@ -1,0 +1,23 @@
+package com.automatizacion.app.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class CheckoutStepOnePage extends BasePage {
+
+    private final By firstNameField = By.id("first-name");
+    private final By lastNameField = By.id("last-name");
+    private final By postalCodeField = By.id("postal-code");
+    private final By continueButton = By.id("continue");
+
+    public CheckoutStepOnePage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void fillInformation(String firstName, String lastName, String postalCode) {
+        write(firstNameField, firstName);
+        write(lastNameField, lastName);
+        write(postalCodeField, postalCode);
+        click(continueButton);
+    }
+}
